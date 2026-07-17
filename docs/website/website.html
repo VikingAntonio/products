@@ -48,10 +48,33 @@
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../shirt/shirt.html">T-shirt</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../flyers/index.html">Marketing</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../admin.html">Admin</a></li>
+        <li class="nav-item ms-3">
+          <select id="lang-switcher" class="form-select bg-dark text-white border-secondary" style="font-size: 14px; border-radius: 20px; padding: 4px 12px; cursor: pointer;">
+            <option value="es">ES 🇪🇸</option>
+            <option value="en">EN 🇺🇸</option>
+          </select>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) {
+      const savedLang = localStorage.getItem("preferred_lang") || "es";
+      switcher.value = savedLang;
+      document.body.setAttribute("data-lang", savedLang);
+
+      switcher.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        localStorage.setItem("preferred_lang", lang);
+        document.body.setAttribute("data-lang", lang);
+      });
+    }
+  });
+</script>
 
     <div id="modelo3d">
       <div class="model-viewer-container">
@@ -100,57 +123,72 @@
         </div><!-- End: 1 Row 4 Columns -->
     </div>
 
-    <!-- Carrusel Portafolio de Proyectos -->
-    <section class="portfolio-carousel-section" style="padding: 60px 0; background-color: var(--bg-primary); overflow: hidden; border-bottom: 1px solid var(--border-glass);">
-      <div class="container text-center">
-        <h2 style="font-size: 32px; margin-bottom: 40px; background: linear-gradient(135deg, #ffffff 30%, #ffbd59 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Nuestros Proyectos (Portafolio)</h2>
-        <div class="portfolio-marquee-wrapper" style="width: 100%; overflow: hidden; position: relative;">
-          <div class="portfolio-marquee-track" style="display: flex; gap: 30px; width: max-content; animation: marquee-scroll 45s linear infinite;">
+    <!-- Carrusel Portafolio de Proyectos (Arrastrable y Auto-scroll) -->
+    <section class="portfolio-carousel-section" style="padding: 60px 0; background-color: var(--bg-primary); overflow: hidden; border-bottom: 1px solid var(--border-glass); position: relative;">
+      <div class="glow-spot-orange" style="top: 10%; left: 10%;"></div>
+      <div class="glow-spot-orange" style="bottom: 10; right: 10%;"></div>
+      <div class="container text-center" style="position: relative; z-index: 2;">
+        <h2 class="lang-es" style="font-size: 32px; margin-bottom: 40px; background: linear-gradient(135deg, #ffffff 30%, #ffbd59 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Nuestros Proyectos (Portafolio)</h2>
+        <h2 class="lang-en" style="font-size: 32px; margin-bottom: 40px; background: linear-gradient(135deg, #ffffff 30%, #ffbd59 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Our Projects (Portfolio)</h2>
+
+        <p class="lang-es" style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14px;">Arrastra o desliza para navegar por los proyectos manuales.</p>
+        <p class="lang-en" style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14px;">Drag or swipe to browse through projects manually.</p>
+
+        <div class="portfolio-marquee-wrapper" id="marquee-wrapper" style="width: 100%; overflow: hidden; position: relative; cursor: grab;">
+          <div class="portfolio-marquee-track" id="marquee-track" style="display: flex; gap: 30px; width: max-content; transition: transform 0.1s ease-out;">
             <!-- Proyecto 1 -->
             <a href="https://southernkitchenca.com/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="https://southernkitchenca.com/assets/img/logosoutherKitchenold01.png" alt="Southern Kitchen" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">Southern Kitchen</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Elegant website design tailored for Southern comfort cuisine.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Elegante diseño de sitio web adaptado para comida sureña tradicional.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Elegant website design tailored for Southern comfort cuisine.</p>
             </a>
             <!-- Proyecto 2 -->
             <a href="https://lacarretarest.com/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="https://lacarretarest.com/logo.png" alt="La Carreta" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">La Carreta</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Beautiful restaurant platform highlighting authentic Mexican flavor.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Hermosa plataforma web para resaltar el sabor mexicano auténtico.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Beautiful restaurant platform highlighting authentic Mexican flavor.</p>
             </a>
             <!-- Proyecto 3 -->
             <a href="https://lasalsitapinchi.com/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="https://lasalsitapinchi.com/logo.jpg" alt="La Salsita" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">La Salsita Pinchi</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Modern interface for streamlined customer ordering and loyalty.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Interfaz interactiva moderna para ordenar en línea fácilmente.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Modern interface for streamlined customer ordering and loyalty.</p>
             </a>
             <!-- Proyecto 4 -->
             <a href="https://menutech.xyz/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="../assets/img/menutech.png" alt="MenuTech" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">MenuTech Solutions</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Dynamic high-speed menus designed for standard tablet & TV views.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Menús digitales responsivos diseñados para pantallas de restaurante.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Dynamic high-speed menus designed for standard tablet & TV views.</p>
             </a>
 
             <!-- Duplicados para bucle continuo -->
             <a href="https://southernkitchenca.com/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="https://southernkitchenca.com/assets/img/logosoutherKitchenold01.png" alt="Southern Kitchen" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">Southern Kitchen</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Elegant website design tailored for Southern comfort cuisine.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Elegante diseño de sitio web adaptado para comida sureña tradicional.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Elegant website design tailored for Southern comfort cuisine.</p>
             </a>
             <a href="https://lacarretarest.com/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="https://lacarretarest.com/logo.png" alt="La Carreta" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">La Carreta</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Beautiful restaurant platform highlighting authentic Mexican flavor.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Hermosa plataforma web para resaltar el sabor mexicano auténtico.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Beautiful restaurant platform highlighting authentic Mexican flavor.</p>
             </a>
             <a href="https://lasalsitapinchi.com/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="https://lasalsitapinchi.com/logo.jpg" alt="La Salsita" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">La Salsita Pinchi</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Modern interface for streamlined customer ordering and loyalty.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Interfaz interactiva moderna para ordenar en línea fácilmente.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Modern interface for streamlined customer ordering and loyalty.</p>
             </a>
             <a href="https://menutech.xyz/" target="_blank" class="portfolio-card glass-panel" style="display: block; width: 300px; padding: 20px; border-radius: 16px; text-decoration: none; transition: var(--transition-smooth);">
               <img src="../assets/img/menutech.png" alt="MenuTech" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 15px; border-radius: 8px;">
               <h3 style="font-size: 18px; color: var(--accent-color); margin-bottom: 10px;">MenuTech Solutions</h3>
-              <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Dynamic high-speed menus designed for standard tablet & TV views.</p>
+              <p class="lang-es" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Menús digitales responsivos diseñados para pantallas de restaurante.</p>
+              <p class="lang-en" style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.5;">Dynamic high-speed menus designed for standard tablet & TV views.</p>
             </a>
           </div>
         </div>
@@ -158,25 +196,130 @@
     </section>
 
     <style>
-      @keyframes marquee-scroll {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(calc(-330px * 4)); }
-      }
       .portfolio-card:hover {
         transform: translateY(-8px) scale(1.02) !important;
         border-color: var(--accent-color) !important;
         box-shadow: 0 15px 35px rgba(255, 157, 0, 0.25) !important;
       }
-      .portfolio-marquee-track:hover {
-        animation-play-state: paused !important;
-      }
     </style>
-    <div id="columnas" class="columnas">
-        <div class="columna"><video src="https://menutechdeveloper.github.io/bddImg/assets/web/webmk.mp4" autoplay loop muted></video><p><strong>Restaurant Website</strong><br />We build fast, secure, and SEO-friendly websites with responsive design, clear navigation, online ordering, and CTA buttons. Integrated with social media, contact forms, and conversion-focused features to maximize results.</p></div>
-        <div class="columna2"><p><strong>Responsive & Mobile-Optimized</strong><br/>
-A responsive website is key to success in today’s mobile-first world. We create sites that adapt to any device, ensuring smooth usability and maximum engagement.</p><img src="https://wisbe.xyz/assets/img/responsive.png" /></div>
-        <div class="columna"><img src="https://menutechdeveloper.github.io/bddImg/assets/web/webmk2.png" /><p><strong>Customized designs</strong><br/>
-We create unique, visually stunning, and functional websites that reflect your brand’s personality and values, ensuring a strong online presence that engages your audience.</p></div>
+
+    <script>
+      // Arrastre e Interacción del Carrusel Portafolio
+      const track = document.getElementById('marquee-track');
+      const wrapper = document.getElementById('marquee-wrapper');
+
+      let isDragging = false;
+      let startX = 0;
+      let scrollLeft = 0;
+      let animationId = null;
+      let currentXOffset = 0;
+      const speed = 1.0; // Velocidad del auto-scroll lento
+
+      // Inicializar auto-scroll continuo
+      function startAutoScroll() {
+        if (isDragging) return;
+        currentXOffset -= speed;
+        // Bucle continuo (ancho de 4 elementos es 4 * 330px = 1320px)
+        if (Math.abs(currentXOffset) >= 1320) {
+          currentXOffset = 0;
+        }
+        track.style.transform = `translateX(${currentXOffset}px)`;
+        animationId = requestAnimationFrame(startAutoScroll);
+      }
+
+      function stopAutoScroll() {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+        }
+      }
+
+      // Handlers de mouse
+      wrapper.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        wrapper.style.cursor = 'grabbing';
+        stopAutoScroll();
+        startX = e.pageX - track.offsetLeft;
+        scrollLeft = currentXOffset;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        wrapper.style.cursor = 'grab';
+        startAutoScroll();
+      });
+
+      wrapper.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5; // Ajustar sensibilidad de arrastre
+        currentXOffset = scrollLeft + walk;
+        if (currentXOffset > 0) currentXOffset = -1320;
+        if (Math.abs(currentXOffset) >= 1320) currentXOffset = 0;
+        track.style.transform = `translateX(${currentXOffset}px)`;
+      });
+
+      // Handlers táctiles (Móviles)
+      wrapper.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        stopAutoScroll();
+        startX = e.touches[0].pageX - track.offsetLeft;
+        scrollLeft = currentXOffset;
+      });
+
+      wrapper.addEventListener('touchend', () => {
+        isDragging = false;
+        startAutoScroll();
+      });
+
+      wrapper.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const x = e.touches[0].pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        currentXOffset = scrollLeft + walk;
+        if (currentXOffset > 0) currentXOffset = -1320;
+        if (Math.abs(currentXOffset) >= 1320) currentXOffset = 0;
+        track.style.transform = `translateX(${currentXOffset}px)`;
+      });
+
+      startAutoScroll();
+    </script>
+    <div id="columnas" class="columnas" style="position: relative;">
+        <div class="glow-spot-orange" style="top: 30%; right: 5%;"></div>
+        <div class="columna">
+          <div class="blended-card-white">
+            <video src="https://menutechdeveloper.github.io/bddImg/assets/web/webmk.mp4" autoplay loop muted style="width:100% !important; border-radius: 8px;"></video>
+          </div>
+          <p>
+            <strong class="lang-es">Sitio Web del Restaurante</strong>
+            <strong class="lang-en">Restaurant Website</strong>
+            <span class="lang-es">Construimos sitios web rápidos, seguros y amigables con SEO, con diseño responsivo, navegación clara, pedidos en línea y botones CTA integrados con redes sociales, formularios de contacto y conversión optimizada para maximizar resultados.</span>
+            <span class="lang-en">We build fast, secure, and SEO-friendly websites with responsive design, clear navigation, online ordering, and CTA buttons. Integrated with social media, contact forms, and conversion-focused features to maximize results.</span>
+          </p>
+        </div>
+        <div class="columna2">
+          <div class="blended-card-white">
+            <img src="https://wisbe.xyz/assets/img/responsive.png" style="width:100% !important; border-radius: 8px;" />
+          </div>
+          <p>
+            <strong class="lang-es">Responsivo y Optimizado para Móviles</strong>
+            <strong class="lang-en">Responsive & Mobile-Optimized</strong>
+            <span class="lang-es">Un sitio web responsivo es clave para el éxito en el mundo actual enfocado en dispositivos móviles. Creamos sitios que se adaptan a cualquier dispositivo para garantizar un uso fluido.</span>
+            <span class="lang-en">A responsive website is key to success in today’s mobile-first world. We create sites that adapt to any device, ensuring smooth usability and maximum engagement.</span>
+          </p>
+        </div>
+        <div class="columna">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/web/webmk2.png" style="width:100% !important; border-radius: 8px;" />
+          </div>
+          <p>
+            <strong class="lang-es">Diseños Personalizados</strong>
+            <strong class="lang-en">Customized Designs</strong>
+            <span class="lang-es">Creamos sitios web únicos, visualmente impactantes y funcionales que reflejan la personalidad y los valores de su marca, logrando una fuerte presencia en línea.</span>
+            <span class="lang-en">We create unique, visually stunning, and functional websites that reflect your brand’s personality and values, ensuring a strong online presence that engages your audience.</span>
+          </p>
+        </div>
     </div>
     <div id="formulario" class="formulario">
         <div id="miform">

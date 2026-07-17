@@ -49,10 +49,33 @@
         <li class="nav-item"><a class="nav-link nav-link-premium" href="./shirt/shirt.html">T-shirt</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="./flyers/index.html">Marketing</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="./admin.html">Admin</a></li>
+        <li class="nav-item ms-3">
+          <select id="lang-switcher" class="form-select bg-dark text-white border-secondary" style="font-size: 14px; border-radius: 20px; padding: 4px 12px; cursor: pointer;">
+            <option value="es">ES 🇪🇸</option>
+            <option value="en">EN 🇺🇸</option>
+          </select>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) {
+      const savedLang = localStorage.getItem("preferred_lang") || "es";
+      switcher.value = savedLang;
+      document.body.setAttribute("data-lang", savedLang);
+
+      switcher.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        localStorage.setItem("preferred_lang", lang);
+        document.body.setAttribute("data-lang", lang);
+      });
+    }
+  });
+</script>
 
     <div id="modelo3d">
       <div class="model-viewer-container">
@@ -74,8 +97,11 @@
         </model-viewer>
       </div>
         <div class="dbanner">
-            <h1>All-In-One Restaurant APP</h1>
-            <p>The best from our restaurant, right at your fingertips.</p><a class="btn btn-premium" role="button" href="./index.html#textform">Enjoy 10% off</a>
+            <h1 class="lang-es">Aplicación Todo en Uno para Restaurantes</h1>
+            <h1 class="lang-en">All-In-One Restaurant APP</h1>
+            <p class="lang-es">Lo mejor de nuestro restaurante, al alcance de tu mano.</p>
+            <p class="lang-en">The best from our restaurant, right at your fingertips.</p>
+            <a class="btn btn-premium" role="button" href="./index.html#textform">Enjoy 10% off</a>
         </div>
     </div>
      <div id="cuadros" class="cuadros">

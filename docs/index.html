@@ -49,10 +49,34 @@
         <li class="nav-item"><a class="nav-link nav-link-premium" href="./shirt/shirt.html">T-shirt</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="./flyers/index.html">Marketing</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="./admin.html">Admin</a></li>
+        <li class="nav-item ms-3">
+          <select id="lang-switcher" class="form-select bg-dark text-white border-secondary" style="font-size: 14px; border-radius: 20px; padding: 4px 12px; cursor: pointer;">
+            <option value="es">ES 🇪🇸</option>
+            <option value="en">EN 🇺🇸</option>
+          </select>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
+
+<script>
+  // Dynamic Language Translation Switcher Engine
+  document.addEventListener("DOMContentLoaded", () => {
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) {
+      const savedLang = localStorage.getItem("preferred_lang") || "es";
+      switcher.value = savedLang;
+      document.body.setAttribute("data-lang", savedLang);
+
+      switcher.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        localStorage.setItem("preferred_lang", lang);
+        document.body.setAttribute("data-lang", lang);
+      });
+    }
+  });
+</script>
 
     <div id="modelo3d">
       <div class="model-viewer-container">
@@ -73,29 +97,41 @@
         </model-viewer>
       </div>
         <div class="dbanner">
-            <h1>Speed Up Service with the Epson TM-T20III</h1>
-            <p>Fast, ink-free receipts with total reliability.</p><a class="btn btn-premium" role="button" href="/index.html#textform">Enjoy 10% off</a>
+            <h1 class="lang-es">Acelera el servicio con Epson TM-T20III</h1>
+            <h1 class="lang-en">Speed Up Service with the Epson TM-T20III</h1>
+            <p class="lang-es">Recibos rápidos, sin tinta y con fiabilidad total.</p>
+            <p class="lang-en">Fast, ink-free receipts with total reliability.</p>
+            <a class="btn btn-premium" role="button" href="#textform">Enjoy 10% off</a>
         </div>
     </div>
-    <div id="cuadros" class="cuadros">
+    <div id="cuadros" class="cuadros" style="position: relative;">
+        <div class="glow-spot-orange" style="top: 10%; left: 30%;"></div>
         <!-- Start: 1 Row 4 Columns -->
-        <div class="container-sm">
+        <div class="container-sm" style="position: relative; z-index: 2;">
             <div class="row">
                 <div class="col-6 col-md-3 colun">
-                    <h2>Compatible with 80 mm and 58 mm paper</h2>
-                    <p>Use wider or more economical paper depending on your needs (detailed bills or simple receipts).</p>
+                    <h2 class="lang-es">Compatible con papel de 80 y 58 mm</h2>
+                    <h2 class="lang-en">Compatible with 80 mm and 58 mm paper</h2>
+                    <p class="lang-es">Usa papel más ancho o económico según tus necesidades de facturación.</p>
+                    <p class="lang-en">Use wider or more economical paper depending on your needs (detailed bills or simple receipts).</p>
                 </div>
                 <div class="col-6 col-md-3 colun">
-                    <h2>Auto paper cutter</h2>
-                    <p>Ensures clean, fast receipt delivery (ideal for kitchens or checkout counters).</p>
+                    <h2 class="lang-es">Cortador automático de papel</h2>
+                    <h2 class="lang-en">Auto paper cutter</h2>
+                    <p class="lang-es">Garantiza una entrega limpia y rápida, ideal para cocinas o cajas.</p>
+                    <p class="lang-en">Ensures clean, fast receipt delivery (ideal for kitchens or checkout counters).</p>
                 </div>
                 <div class="col-6 col-md-3 colun">
-                    <h2>Direct thermal technology (no ink required)</h2>
-                    <p>No cartridges needed; less maintenance and no interruptions due to consumables.</p>
+                    <h2 class="lang-es">Tecnología térmica directa</h2>
+                    <h2 class="lang-en">Direct thermal technology (no ink required)</h2>
+                    <p class="lang-es">Sin necesidad de cartuchos de tinta, reduciendo mantenimiento.</p>
+                    <p class="lang-en">No cartridges needed; less maintenance and no interruptions due to consumables.</p>
                 </div>
                 <div class="col-6 col-md-3 colun">
-                    <h2>24/7 support</h2>
-                    <p>Connect with real people who really get restaurant 24/7</p>
+                    <h2 class="lang-es">Soporte 24/7</h2>
+                    <h2 class="lang-en">24/7 support</h2>
+                    <p class="lang-es">Conéctate con personas reales expertas en restaurantes.</p>
+                    <p class="lang-en">Connect with real people who really get restaurant 24/7</p>
                 </div>
             </div>
         </div><!-- End: 1 Row 4 Columns -->

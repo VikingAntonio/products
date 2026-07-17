@@ -51,84 +51,154 @@
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../shirt/shirt.html">T-shirt</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../flyers/index.html">Marketing</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../admin.html">Admin</a></li>
+        <li class="nav-item ms-3">
+          <select id="lang-switcher" class="form-select bg-dark text-white border-secondary" style="font-size: 14px; border-radius: 20px; padding: 4px 12px; cursor: pointer;">
+            <option value="es">ES 🇪🇸</option>
+            <option value="en">EN 🇺🇸</option>
+          </select>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
 
-    <div id="modelo3d">
-      <div class="menu1" style="width: 45%; z-index: 2;">
-        <div class="flipbook-viewport">
-          <div class="container">
-            <div class="flipbook">
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a1.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a2.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a3.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a4.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a5.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a6.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a7.png"/>
-              <img src="https://vikingantonio.github.io/bddCards/assets/img/a8.png"/>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) {
+      const savedLang = localStorage.getItem("preferred_lang") || "es";
+      switcher.value = savedLang;
+      document.body.setAttribute("data-lang", savedLang);
+
+      switcher.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        localStorage.setItem("preferred_lang", lang);
+        document.body.setAttribute("data-lang", lang);
+      });
+    }
+  });
+</script>
+
+    <div id="modelo3d" style="min-height: 850px !important;">
+      <div class="glow-spot-orange" style="top: 20%; left: 10%;"></div>
+      <div class="menu1" style="width: 50%; max-width: 600px; z-index: 2; margin-top: 40px; margin-bottom: 40px; position: relative;">
+        <div class="flipbook-viewport" style="width: 100%; display: flex; justify-content: center; align-items: center; overflow: visible;">
+          <div class="container" style="display: flex; justify-content: center; width: 100%; overflow: visible;">
+            <div class="flipbook" id="my-flipbook" style="width: 400px; height: 300px;">
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a1.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a2.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a3.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a4.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a5.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a6.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a7.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a8.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
             </div>
           </div>
         </div>
         <script src="./assets/js/jquery.js"></script>
         <script src="./assets/js/turn.js"></script>
         <script>
-          $(".flipbook").turn();
+          // Safe initialization of turn.js with responsive size computation
+          jQuery(document).ready(function($) {
+            function initFlipbook() {
+              const width = Math.min($(window).width() * 0.85, 450);
+              const height = width * 0.75;
+              $("#my-flipbook").turn({
+                width: width,
+                height: height,
+                autoCenter: true
+              });
+            }
+            initFlipbook();
+            $(window).resize(function() {
+              const width = Math.min($(window).width() * 0.85, 450);
+              const height = width * 0.75;
+              $("#my-flipbook").turn("size", width, height);
+            });
+          });
         </script>
       </div>
       <div class="dbanner">
-          <h1>Personalized menus that enhance your diners’ experience</h1>
-          <p>perfect for promotion, resale, and for your staff to wear.</p><a class="btn btn-premium" role="button" href="#textform">Enjoy 10% off</a>
+          <h1 class="lang-es">Menús personalizados que mejoran la experiencia de tus comensales</h1>
+          <h1 class="lang-en">Personalized menus that enhance your diners’ experience</h1>
+          <p class="lang-es">Perfectos para promoción, reventa y para que tu personal los use de manera distinguida.</p>
+          <p class="lang-en">perfect for promotion, resale, and for your staff to wear.</p>
+          <a class="btn btn-premium" role="button" href="#textform">Enjoy 10% off</a>
       </div>
     </div>
-   <div id="columnas" class="columnas">
-        <div class="columna"><img src="./assets/img/papel.jpg"><p><strong>Paper Material</strong><br />Coated paper: Satin or glossy finish, ideal for vibrant colors and high definition.<br/>
+   <div id="columnas" class="columnas" style="position: relative;">
+        <div class="glow-spot-orange" style="top: 25%; left: 10%;"></div>
+        <div class="glow-spot-orange" style="bottom: 15%; right: 10%;"></div>
 
-Thick cardstock: Durable paper that provides a quality and sturdy feel.<br/>
+        <div class="columna">
+          <div class="blended-card-white">
+            <img src="./assets/img/papel.jpg" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Material del Papel</strong>
+            <strong class="lang-en">Paper Material</strong>
+            <span class="lang-es">Papel satinado de alta calidad, cartulina gruesa duradera y opciones laminadas resistentes a manchas y humedad, ideales para el uso rudo diario.</span>
+            <span class="lang-en">Coated paper: Satin or glossy finish, ideal for vibrant colors and high definition. Thick cardstock: Durable paper that provides a quality and sturdy feel.</span>
+          </p>
+        </div>
 
-Laminated paper: Paper with a protective layer that resists stains and moisture.<br/>
+        <div class="columna2">
+          <div class="blended-card-white">
+            <img src="https://menutech.services/assets/img/me5.jpg" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Formato y Plegados</strong>
+            <strong class="lang-en">Format & Folds</strong>
+            <span class="lang-es">Tamaños estándar (Carta, A4) o personalizados con dobleces tipo díptico, tríptico o desplegable de alta precisión y calidad.</span>
+            <span class="lang-en">Standard sizes: Letter, A4, or custom sizes. Folds: Bi-fold, tri-fold, or fold-out for different sections. Single or double-sided printing.</span>
+          </p>
+        </div>
 
-PVC or rigid plastic: Very durable and waterproof menus, easy to clean.</p></div>
-        <div class="columna2"><img src="https://menutech.services/assets/img/me5.jpg"><p><strong>Format</strong><br/>
-Standard sizes: Letter (8.5 x 11 inches), A4, or custom sizes.<br/>
+        <div class="columna">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/img/design.jpg" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Diseño e Identidad</strong>
+            <strong class="lang-en">Design & Branding</strong>
+            <span class="lang-es">Tipografías legibles con jerarquía clara y fotos atractivas de platillos que reflejan fielmente la identidad de marca de tu restaurante.</span>
+            <span class="lang-en">Use of legible fonts and clear hierarchy for easy reading. Inclusion of appealing dish photos. Colors that reflect the restaurant's brand identity.</span>
+          </p>
+        </div>
 
-Folds: Bi-fold, tri-fold, or fold-out for different sections.<br/>
-
-Single or double-sided printing.</p></div>
-        <div class="columna"><img src="https://menutechdeveloper.github.io/bddImg/assets/img/design.jpg"><p><strong>Design</strong><br/>
-Use of legible fonts and clear hierarchy for easy reading.<br/>
-
-Inclusion of appealing dish photos.<br/>
-
-Colors that reflect the restaurant’s brand identity.</p></div>
-        <div class="columna2"><img src="https://menutechdeveloper.github.io/bddImg/assets/img/espiral.jpg"><p><strong>Printing</strong><br/>
-Digital printing: Best for small runs and frequent updates.<br/>
-
-Offset printing: Better for large quantities, more consistent colors.<br/>
-
-Vibrant colors and high resolution to make dish images attractive.</p></div>
+        <div class="columna2">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/img/espiral.jpg" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Impresión de Alta Resolución</strong>
+            <strong class="lang-en">High Resolution Printing</strong>
+            <span class="lang-es">Impresión offset y digital con colores vibrantes y la más alta resolución para que tus platillos luzcan irresistibles desde el primer vistazo.</span>
+            <span class="lang-en">Digital & Offset printing: Best for small runs and frequent updates or large consistent batches with high resolution and vibrant colors.</span>
+          </p>
+        </div>
     </div>
 
 
-    <div class="menus">
-  <div class="swiper-container">
-    <div class="swiper-wrapper">
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/CABA%C3%91A%2001_P%C3%A1gina_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu El Pueblo Mex Rest_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/elpueblo"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu fisico Arandas 3 mexicans_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/arandas"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/bddCards/assets/img/a1.png" data-url="https://vikingantonio.github.io/cabanamenu/angels"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu%20El%20Huateco%20Authentic%20Nuevo%202_P%C3%A1gina_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/huasteco"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/eltrioloco"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/44915 Don pablo menu 8.5 x 14_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/pablo"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu Las Quesadillas del Tio_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/quesadillas"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu_LittleMexico_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/littlemexico"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/RIVERA MENU_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/rivera"/></div>
+    <div class="menus" style="position: relative; padding: 40px 0;">
+      <div class="glow-spot-orange" style="top: 10%; right: 10%;"></div>
+      <div class="swiper-container" style="position: relative; z-index: 2;">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/CABA%C3%91A%2001_P%C3%A1gina_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu El Pueblo Mex Rest_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/elpueblo"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu fisico Arandas 3 mexicans_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/arandas"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/bddCards/assets/img/a1.png" data-url="https://vikingantonio.github.io/cabanamenu/angels"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu%20El%20Huateco%20Authentic%20Nuevo%202_P%C3%A1gina_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/huasteco"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/eltrioloco"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/44915 Don pablo menu 8.5 x 14_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/pablo"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu Las Quesadillas del Tio_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/quesadillas"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu_LittleMexico_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/littlemexico"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/RIVERA MENU_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/rivera"/></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
     </div>
-    <div class="swiper-pagination"></div>
-  </div>
-</div>
 
 <!-- Popup con iframe -->
 <div id="popup" class="popup">

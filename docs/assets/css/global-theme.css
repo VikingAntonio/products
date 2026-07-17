@@ -45,6 +45,61 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-premium);
 }
 
+/* Organic Orange Glow/Spots to blend white background media gracefully */
+.glow-spot-orange {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(255, 157, 0, 0.4) 0%, rgba(255, 81, 0, 0.1) 50%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.blended-card-white {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 15px !important;
+  box-shadow: 0 0 40px rgba(255, 157, 0, 0.25) !important;
+  border: 4px solid var(--accent-color) !important;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.blended-card-white::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 157, 0, 0.1) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Language Switcher classes */
+.lang-es {
+  display: block;
+}
+.lang-en {
+  display: none;
+}
+
+[data-lang="en"] .lang-es {
+  display: none !important;
+}
+[data-lang="en"] .lang-en {
+  display: block !important;
+}
+
+[data-lang="es"] .lang-en {
+  display: none !important;
+}
+[data-lang="es"] .lang-es {
+  display: block !important;
+}
+
 /* Unified Premium Navbar */
 .navbar-premium {
   background: var(--bg-glass) !important;

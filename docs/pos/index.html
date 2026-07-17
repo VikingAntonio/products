@@ -48,10 +48,33 @@
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../shirt/shirt.html">T-shirt</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../flyers/index.html">Marketing</a></li>
         <li class="nav-item"><a class="nav-link nav-link-premium" href="../admin.html">Admin</a></li>
+        <li class="nav-item ms-3">
+          <select id="lang-switcher" class="form-select bg-dark text-white border-secondary" style="font-size: 14px; border-radius: 20px; padding: 4px 12px; cursor: pointer;">
+            <option value="es">ES 🇪🇸</option>
+            <option value="en">EN 🇺🇸</option>
+          </select>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const switcher = document.getElementById("lang-switcher");
+    if (switcher) {
+      const savedLang = localStorage.getItem("preferred_lang") || "es";
+      switcher.value = savedLang;
+      document.body.setAttribute("data-lang", savedLang);
+
+      switcher.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        localStorage.setItem("preferred_lang", lang);
+        document.body.setAttribute("data-lang", lang);
+      });
+    }
+  });
+</script>
 
     <div id="modelo3d">
       <div class="model-viewer-container">
@@ -107,17 +130,56 @@
             </div>
         </div><!-- End: 1 Row 4 Columns -->
     </div>
-    <div id="columnas" class="columnas">
-        <div class="columna"><img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos1.png"><p><strong>POS Workstation</strong><br />Features a touchscreen display, high-speed processor, and multiple ports for peripheral connectivity.
-Its durable design ensures reliable operation during long shifts, making it ideal for high-traffic environments.</p></div>
-        <div class="columna2"><img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos2.png"><p><strong>Payment Device</strong><br/>
-Its user-friendly interface and compatibility with major cards and contactless methods make it ideal for busy environments.
-Durable and portable, it integrates smoothly with most systems for streamlined service.</p></div>
-        <div class="columna"><img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos3.png"><p><strong>Kitchen Printer</strong><br/>
-Ticket printing is used to provide the customer with a receipt for their order at the time of payment. When the cashier takes the order or receives the payment, the point of sale system automatically generates a ticket with the details: names of the dishes, quantity, prices, total amount, and payment method. The ticket is printed and given to the customer as a receipt..</p></div>
-        <div class="columna2"><img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos4.png"><p><strong>Cash Drawer</strong><br/>
-It helps organize bills and coins in separate compartments.<br/><br/>
-It opens automatically during a transaction and can be locked for added security..</p></div>
+    <div id="columnas" class="columnas" style="position: relative;">
+        <div class="glow-spot-orange" style="top: 30%; right: 5%;"></div>
+
+        <div class="columna">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos1.png" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Estación de Trabajo POS</strong>
+            <strong class="lang-en">POS Workstation</strong>
+            <span class="lang-es">Cuenta con una pantalla táctil responsiva, procesador de alta velocidad y múltiples puertos para conectar periféricos de manera confiable.</span>
+            <span class="lang-en">Features a touchscreen display, high-speed processor, and multiple ports for peripheral connectivity.</span>
+          </p>
+        </div>
+
+        <div class="columna2">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos2.png" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Dispositivo de Pago</strong>
+            <strong class="lang-en">Payment Device</strong>
+            <span class="lang-es">Interfaz amigable con compatibilidad total para tarjetas de crédito, débito y métodos sin contacto de última generación.</span>
+            <span class="lang-en">Its user-friendly interface and compatibility with major cards and contactless methods make it ideal for busy environments.</span>
+          </p>
+        </div>
+
+        <div class="columna">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos3.png" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Impresora de Cocina</strong>
+            <strong class="lang-en">Kitchen Printer</strong>
+            <span class="lang-es">Impresión térmica rápida y clara de tickets para enviar comandas directas a la cocina, agilizando todo el flujo de servicio.</span>
+            <span class="lang-en">Ticket printing is used to provide the customer with a receipt for their order at the time of payment.</span>
+          </p>
+        </div>
+
+        <div class="columna2">
+          <div class="blended-card-white">
+            <img src="https://menutechdeveloper.github.io/bddImg/assets/img/pos4.png" style="width: 100% !important; border-radius: 8px;">
+          </div>
+          <p>
+            <strong class="lang-es">Cajón de Dinero</strong>
+            <strong class="lang-en">Cash Drawer</strong>
+            <span class="lang-es">Organización inteligente con cerraduras de alta seguridad y apertura automatizada conectada directamente a tus transacciones del POS.</span>
+            <span class="lang-en">It helps organize bills and coins in separate compartments. It opens automatically during a transaction.</span>
+          </p>
+        </div>
     </div>
 
 
