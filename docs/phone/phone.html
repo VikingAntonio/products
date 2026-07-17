@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./assets/css/Lightbox-Gallery-baguetteBox.min.css">
     <link rel="stylesheet" href="./assets/css/phone.css">
     <link rel="stylesheet" href="./assets/css/slider.css">
+    <link rel="stylesheet" href="../assets/css/global-theme.css">
 </head>
 
 <body>
@@ -28,25 +29,52 @@
     if (e.ctrlKey && e.key.toLowerCase() === 'u') e.preventDefault();
   });
 </script>
+
+<nav class="navbar navbar-expand-lg sticky-top navbar-premium">
+  <div class="container">
+    <a class="navbar-brand" href="https://menutech.xyz/">
+      <img src="../assets/img/menutech.png" alt="Logo" class="navbar-brand-img">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="https://menutech.xyz/">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../index.html">Printer</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../pos/index.html">POS</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../website/website.html">Website</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../menus/index.html">Menus</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium active" href="./phone.html">App</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../shirt/shirt.html">T-shirt</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../flyers/index.html">Marketing</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
     
     <div id="modelo3d">
-    <model-viewer
-        id="reveal" 
-        loading="eager" 
-        poster="https://menutechdeveloper.github.io/bddImg/assets/celular/appposter.png"
-        src="https://menutechdeveloper.github.io/bddImg/assets/celular/celular3.gltf"  
-        shadow-intensity="5" 
-        camera-controls
-         auto-rotate
-        ar-scale="fixed"
-        alt="app3D"
-        exposure="1"
-        environment-image="neutral"
-        style="height: 500px;">
-    </model-viewer>
+      <div class="model-viewer-container">
+        <model-viewer
+            id="reveal"
+            loading="lazy"
+            poster="https://menutechdeveloper.github.io/bddImg/assets/celular/appposter.png"
+            src="https://menutechdeveloper.github.io/bddImg/assets/celular/celular3.gltf"
+            shadow-intensity="5"
+            camera-controls
+            auto-rotate
+            touch-action="pan-y"
+            interaction-prompt="none"
+            ar-scale="fixed"
+            alt="app3D"
+            exposure="1"
+            environment-image="neutral">
+        </model-viewer>
+      </div>
         <div class="dbanner">
             <h1>All-In-One Restaurant APP</h1>
-            <p>The best from our restaurant, right at your fingertips.</p><a class="btn" role="button" href="https://menutech.biz/phone/phone.html#textform">Enjoy 10% off</a>
+            <p>The best from our restaurant, right at your fingertips.</p><a class="btn btn-premium" role="button" href="#textform">Enjoy 10% off</a>
         </div>
     </div>
      <div id="cuadros" class="cuadros">

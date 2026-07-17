@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./assets/css/Lightbox-Gallery-baguetteBox.min.css">
     <link rel="stylesheet" href="./assets/css/styles.css">
     <link rel="stylesheet" href="./assets/css/swiper.css">
+    <link rel="stylesheet" href="../assets/css/global-theme.css">
 </head>
 
 <body>
@@ -30,32 +31,78 @@
     if (e.ctrlKey && e.key.toLowerCase() === 'u') e.preventDefault();
   });
 </script>
-    <div id="modelo3d"><div class="menu1">
-<div class="flipbook-viewport">
-        <div class="container">
-          <div class="flipbook">
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a1.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a2.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a3.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a4.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a5.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a6.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a7.png"/>
-            <img src="https://vikingantonio.github.io/bddCards/assets/img/a8.png"/>
+
+<nav class="navbar navbar-expand-lg sticky-top navbar-premium">
+  <div class="container">
+    <a class="navbar-brand" href="https://menutech.xyz/">
+      <img src="../assets/img/menutech.png" alt="Logo" class="navbar-brand-img">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="https://menutech.xyz/">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../index.html">Printer</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../pos/index.html">POS</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../website/website.html">Website</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium active" href="./index.html">Menus</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../phone/phone.html">App</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../shirt/shirt.html">T-shirt</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../flyers/index.html">Marketing</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-premium" href="../admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div id="modelo3d" style="min-height: 850px !important;">
+      <div class="glow-spot-orange" style="top: 20%; left: 10%;"></div>
+      <div class="menu1" style="width: 50%; max-width: 600px; z-index: 2; margin-top: 40px; margin-bottom: 40px; position: relative;">
+        <div class="flipbook-viewport" style="width: 100%; display: flex; justify-content: center; align-items: center; overflow: visible;">
+          <div class="container" style="display: flex; justify-content: center; width: 100%; overflow: visible;">
+            <div class="flipbook" id="my-flipbook" style="width: 400px; height: 300px;">
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a1.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a2.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a3.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a4.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a5.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a6.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a7.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+              <div style="background-image:url(https://vikingantonio.github.io/bddCards/assets/img/a8.png); background-size: cover; background-position: center; width: 100%; height: 100%;"></div>
+            </div>
           </div>
         </div>
+        <script src="./assets/js/jquery.js"></script>
+        <script src="./assets/js/turn.js"></script>
+        <script>
+          // Safe initialization of turn.js with responsive size computation
+          jQuery(document).ready(function($) {
+            function initFlipbook() {
+              const width = Math.min($(window).width() * 0.85, 450);
+              const height = width * 0.75;
+              $("#my-flipbook").turn({
+                width: width,
+                height: height,
+                autoCenter: true
+              });
+            }
+            initFlipbook();
+            $(window).resize(function() {
+              const width = Math.min($(window).width() * 0.85, 450);
+              const height = width * 0.75;
+              $("#my-flipbook").turn("size", width, height);
+            });
+          });
+        </script>
       </div>
-<script src="./assets/js/jquery.js"></script>
-  <script src="./assets/js/turn.js"></script>
-
-  <script>
-    $(".flipbook").turn();
-  </script>
-</div>
-        <div class="dbanner">
-            <h1>Personalized menus that enhance your diners’ experience</h1>
-            <p>perfect for promotion, resale, and for your staff to wear.</p><a class="btn" role="button" href="https://menutech.biz/menus/index.html#textform">Enjoy 10% off</a>
-        </div>
+      <div class="dbanner">
+          <h1 class="lang-es">Menús personalizados que mejoran la experiencia de tus comensales</h1>
+          <h1 class="lang-en">Personalized menus that enhance your diners’ experience</h1>
+          <p class="lang-es">Perfectos para promoción, reventa y para que tu personal los use de manera distinguida.</p>
+          <p class="lang-en">perfect for promotion, resale, and for your staff to wear.</p>
+          <a class="btn btn-premium" role="button" href="#textform">Enjoy 10% off</a>
+      </div>
     </div>
    <div id="columnas" class="columnas">
         <div class="columna"><img src="./assets/img/papel.jpg"><p><strong>Paper Material</strong><br />Coated paper: Satin or glossy finish, ideal for vibrant colors and high definition.<br/>
@@ -86,23 +133,24 @@ Vibrant colors and high resolution to make dish images attractive.</p></div>
     </div>
 
 
-    <div class="menus">
-  <div class="swiper-container">
-    <div class="swiper-wrapper">
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/CABA%C3%91A%2001_P%C3%A1gina_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu El Pueblo Mex Rest_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/elpueblo"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu fisico Arandas 3 mexicans_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/arandas"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/bddCards/assets/img/a1.png" data-url="https://vikingantonio.github.io/cabanamenu/angels"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu%20El%20Huateco%20Authentic%20Nuevo%202_P%C3%A1gina_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/huasteco"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/eltrioloco"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/44915 Don pablo menu 8.5 x 14_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/pablo"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu Las Quesadillas del Tio_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/quesadillas"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu_LittleMexico_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/littlemexico"/></div>
-      <div class="swiper-slide"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/RIVERA MENU_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/rivera"/></div>
+    <div class="menus" style="position: relative; padding: 40px 0;">
+      <div class="glow-spot-orange" style="top: 10%; right: 10%;"></div>
+      <div class="swiper-container" style="position: relative; z-index: 2;">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/CABA%C3%91A%2001_P%C3%A1gina_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu El Pueblo Mex Rest_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/elpueblo"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu fisico Arandas 3 mexicans_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/arandas"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/bddCards/assets/img/a1.png" data-url="https://vikingantonio.github.io/cabanamenu/angels"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu%20El%20Huateco%20Authentic%20Nuevo%202_P%C3%A1gina_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/huasteco"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/eltrioloco"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/44915 Don pablo menu 8.5 x 14_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/pablo"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu Las Quesadillas del Tio_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/quesadillas"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/Menu_LittleMexico_Página_1.jpg" data-url="https://vikingantonio.github.io/cabanamenu/littlemexico"/></div></div>
+          <div class="swiper-slide"><div class="blended-card-white"><img class="imagen" src="https://vikingantonio.github.io/cabanamenu/assets/img/RIVERA MENU_Página_1.jpg" style="height: 400px;" data-url="https://vikingantonio.github.io/cabanamenu/rivera"/></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
     </div>
-    <div class="swiper-pagination"></div>
-  </div>
-</div>
 
 <!-- Popup con iframe -->
 <div id="popup" class="popup">
